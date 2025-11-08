@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | TeeGomix</title>
+    <link rel="stylesheet" href="styles/catalogo_style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="icon" href="../Assets/Images/Ner_Logo_R_Bag.png" type="image/png">
+</head>
+
+<body>
+    <!-- Imagen de gradiente de fondo -->
+    <img class="image-gradient" src="../Assets/Images/gradient.png" alt="gradient">
+
+    <!-- HEADER FIJO -->
+    <header class="catalog-header">
+        <div class="logo-container">
+            <div class="logo"></div>
+        </div>
+
+        <nav class="catalog-nav">
+            <a href="#camisetas" class="nav-link active">
+                <span class="icon">👕</span>
+                CAMISETAS
+            </a>
+            <a href="#sacos" class="nav-link">
+                <span class="icon">🧥</span>
+                BUZOS
+            </a>
+            <a href="#conjuntos" class="nav-link">
+                <span class="icon">👔</span>
+                CONJUNTOS
+            </a>
+            <a href="#personalizados" class="nav-link">
+                <span class="icon">✨</span>
+                PERSONALIZADOS
+            </a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="cart-btn">
+                🛒
+                <span class="badge" id="cart-count">0</span>
+            </button>
+            <button class="icon-btn" id="favorites-btn">
+                ❤️
+                <span class="badge" id="favorites-count">0</span>
+            </button>
+            <button class="btn-logout" id="logout-btn">Cerrar Sesión</button>
+        </div>
+
+        <!-- Botón menú móvil -->
+        <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </header>
+
+    <!-- BOTÓN FILTROS (MÓVIL) -->
+    <button class="filter-toggle-btn" id="filter-toggle">
+        🔍 Filtros
+    </button>
+
+    <!-- SIDEBAR FILTROS -->
+    <aside class="filters-sidebar" id="filters-sidebar">
+        <div class="filters-header">
+            <h3>Filtros</h3>
+            <button class="close-filters" id="close-filters">✕</button>
+        </div>
+
+        <div class="filter-section">
+            <h4>Precio</h4>
+            <div class="price-range">
+                <input type="range" id="price-min" min="0" max="200000" value="0" step="5000">
+                <input type="range" id="price-max" min="0" max="200000" value="200000" step="5000">
+                <div class="price-labels">
+                    <span>$<span id="price-min-label">0</span></span>
+                    <span>$<span id="price-max-label">200000</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h4>Colores</h4>
+            <div class="color-filters">
+                <label class="color-option">
+                    <input type="checkbox" value="negro">
+                    <span class="color-circle color-black"></span>
+                    Negro
+                </label>
+                <label class="color-option">
+                    <input type="checkbox" value="blanco">
+                    <span class="color-circle color-white"></span>
+                    Blanco
+                </label>
+                <label class="color-option">
+                    <input type="checkbox" value="azul">
+                    <span class="color-circle color-blue"></span>
+                    Azul
+                </label>
+                <label class="color-option">
+                    <input type="checkbox" value="rojo">
+                    <span class="color-circle color-red"></span>
+                    Rojo
+                </label>
+                <label class="color-option">
+                    <input type="checkbox" value="verde">
+                    <span class="color-circle color-green"></span>
+                    Verde
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h4>Material</h4>
+            <label class="checkbox-option">
+                <input type="checkbox" value="algodon">
+                <span class="checkbox-text">Algodón</span>
+            </label>
+            <label class="checkbox-option">
+                <input type="checkbox" value="burda">
+                <span class="checkbox-text">Burda</span>
+            </label>
+            <label class="checkbox-option">
+                <input type="checkbox" value="Tela Galleta">
+                <span class="checkbox-text">Tela Galleta</span>
+            </label>
+        </div>
+
+        <div class="filter-section">
+            <h4>Servicios</h4>
+            <label class="checkbox-option">
+                <input type="checkbox" value="personalizable">
+                <span class="checkbox-text">Personalizable</span>
+            </label>
+            <label class="checkbox-option">
+                <input type="checkbox" value="stock">
+                <span class="checkbox-text">En Stock</span>
+            </label>
+            <label class="checkbox-option">
+                <input type="checkbox" value="oferta">
+                <span class="checkbox-text">En Oferta</span>
+            </label>
+        </div>
+
+        <button class="btn-apply-filters">Aplicar Filtros</button>
+        <button class="btn-clear-filters">Limpiar Todo</button>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="catalog-main">
+        
+        <!-- HERO - PRODUCTO TENDENCIA -->
+        <section class="hero-product" data-aos="fade-up">
+            <div class="hero-content">
+                <span class="hero-badge">⭐ TENDENCIA DE LA SEMANA</span>
+                <h1>URBAN COLLECTION</h1>
+                <p>Diseños exclusivos que definen tu personalidad</p>
+                <button class="btn-hero">Explorar Ahora</button>
+            </div>
+            <div class="hero-image">
+                
+                <img src="../Assets/Images/Camisetas/hero.jpg" alt="Producto Tendencia">
+            </div>
+        </section>
+
+        <!-- CATEGORÍAS PRINCIPALES -->
+        <section class="hero-categories" data-aos="fade-up">
+            <h2 class="categories-title">Explora Nuestras Colecciones</h2>
+            <p class="categories-subtitle">Descubre el estilo que te define</p>
+            
+            <div class="categories-grid">
+                <!-- CAMISETAS -->
+                <div class="category-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="category-image">
+                        <img src="../Assets/Images/Camisetas/Camiseta_Seccion.jpg" alt="Camisetas">
+                    </div>
+                    <div class="category-content">
+                        <h3>Camisetas</h3>
+                        <p>Diseños únicos y personalizables</p>
+                        <button class="btn-category" data-category="camisetas">Ver Colección</button>
+                    </div>
+                </div>
+
+                <!-- BUZOS -->
+                <div class="category-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="category-image">
+                        <img src="../Assets/Images/Buzos/Buzo_Seccion.jpg" alt="Buzos">
+                    </div>
+                    <div class="category-content">
+                        <h3>Buzos</h3>
+                        <p>Comodidad y estilo urbano</p>
+                        <button class="btn-category" data-category="sacos">Ver Colección</button>
+                    </div>
+                </div>
+
+                <!-- CONJUNTOS -->
+                <div class="category-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="category-image">
+                        <img src="../Assets/Images/Conjuntos/Conjuntos_Seccion.jpg" alt="Conjuntos">
+                    </div>
+                    <div class="category-content">
+                        <h3>Conjuntos</h3>
+                        <p>Looks completos y coordinados</p>
+                        <button class="btn-category" data-category="conjuntos">Ver Colección</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTOS VARIADOS - CAMISETAS -->
+        <section class="products-section" id="camisetas">
+            <h2 data-aos="fade-right">Camisetas</h2>
+            
+            <div class="products-grid">
+                <!-- TARJETA 1 -->
+                <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card-inner">
+                        <!-- FRENTE -->
+                        <div class="card-front">
+                            <img src="../Assets/Images/Camisetas/Mascara_Oni_2025_TG.png" alt="Producto 1">
+                            <div class="product-overlay">
+                                <h3>Camiseta Oni</h3>
+                                <p class="price">$50,000</p>
+                            </div>
+                        </div>
+                        <!-- REVERSO -->
+                        <div class="card-back">
+                            <h3>Camiseta Oni</h3>
+                            <p class="specs">
+                                • Material: Algodón 180g, Burda, Tela Galleta<br>
+                                • Tallas: S, M, L, XL, OVERSIZE<br>
+                                • Colores: Varios<br>
+                                • Personalizable: Sí
+                            </p>
+                            <p class="price-detail">$50,000 COP</p>
+                            <div class="card-actions">
+                                <button class="btn-add-cart">🛒 Añadir</button>
+                                <button class="btn-favorite">❤️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETA 2 -->
+                <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="../Assets/Images/Camisetas/Oso_Neon_2025_TG.png" alt="Producto 2">
+                            <div class="product-overlay">
+                                <h3>Camiseta Oso Neon</h3>
+                                <p class="price">$50,000</p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>Camiseta Oso Neon</h3>
+                            <p class="specs">
+                                • Material: Algodón 180g, Burda, Tela Galleta<br>
+                                • Tallas: S, M, L, XL, OVERSIZE<br>
+                                • Colores: Varios<br>
+                                • Personalizable: Sí
+                            </p>
+                            <p class="price-detail">$50,000 COP</p>
+                            <div class="card-actions">
+                                <button class="btn-add-cart">🛒 Añadir</button>
+                                <button class="btn-favorite">❤️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agrega más camisetas aquí -->
+            </div>
+        </section>
+
+        <!-- SACOS Y HOODIES -->
+        <section class="products-section" id="sacos">
+            <h2 data-aos="fade-right">Sacos & Hoodies</h2>
+            
+            <div class="products-grid">
+                <!-- TARJETA 1 -->
+                <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="../Assets/Images/Buzos/Buzo_1.jpg" alt="Producto 3">
+                            <div class="product-overlay">
+                                <h3>Buzo Classic</h3>
+                                <p class="price">$85,000</p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>Buzo Classic</h3>
+                            <p class="specs">
+                                • Material: Algodon Perchado<br>
+                                • Tallas: S, M, L, XL<br>
+                                • Colores: Variados<br>
+                                • Personalizable: Sí
+                            </p>
+                            <p class="price-detail">$85,000 COP</p>
+                            <div class="card-actions">
+                                <button class="btn-add-cart">🛒 Añadir</button>
+                                <button class="btn-favorite">❤️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETA 2 -->
+                <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="../Assets/Images/Buzos/Buzo_2.jpg" alt="Producto 4">
+                            <div class="product-overlay">
+                                <h3>Buzo Classic NASA</h3>
+                                <p class="price">$120,000</p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>Buzo Classic NASA</h3>
+                            <p class="specs">
+                                • Material: Algodon Premium<br>
+                                • Tallas: M, L, XL<br>
+                                • Colores: Variado<br>
+                                • Personalizable: Si
+                            </p>
+                            <p class="price-detail">$120,000 COP</p>
+                            <div class="card-actions">
+                                <button class="btn-add-cart">🛒 Añadir</button>
+                                <button class="btn-favorite">❤️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agrega más sacos aquí -->
+            </div>
+        </section>
+
+        <!-- CONJUNTOS -->
+        <section class="products-section" id="conjuntos">
+            <h2 data-aos="fade-right">Conjuntos</h2>
+            
+            <div class="products-grid">
+                <!-- TARJETA 1 -->
+                <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="../Assets/Images/Conjuntos/Conjunto_1.jpg" alt="Conjunto 1">
+                            <div class="product-overlay">
+                                <h3>Conjunto Sudadera</h3>
+                                <p class="price">$150,000</p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>Conjunto Sudadera</h3>
+                            <p class="specs">
+                                • Material: Algodon Premium<br>
+                                • Tallas: S, M, L, XL<br>
+                                • Incluye: Buzo + Jogger<br>
+                                • Personalizable: Sí
+                            </p>
+                            <p class="price-detail">$150,000 COP</p>
+                            <div class="card-actions">
+                                <button class="btn-add-cart">🛒 Añadir</button>
+                                <button class="btn-favorite">❤️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETA 2 -->
+                <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="../Assets/Images/Conjuntos/Conjunto_2.jpg" alt="Conjunto 2">
+                            <div class="product-overlay">
+                                <h3>Conjunto Negro - Azul</h3>
+                                <p class="price">$180,000</p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>Conjunto Negro - Azul</h3>
+                            <p class="specs">
+                                • Material: Algodon Perchado<br>
+                                • Tallas: M, L, XL<br>
+                                • Incluye: Buzo + Jogger<br>
+                                • Personalizable: Sí
+                            </p>
+                            <p class="price-detail">$180,000 COP</p>
+                            <div class="card-actions">
+                                <button class="btn-add-cart">🛒 Añadir</button>
+                                <button class="btn-favorite">❤️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agrega más conjuntos aquí -->
+            </div>
+        </section>
+
+        <!-- PRODUCTOS PERSONALIZADOS -->
+        <section class="custom-products-section" id="personalizados">
+            <h2 data-aos="fade-right">Diseños Personalizados</h2>
+            <p class="section-subtitle" data-aos="fade-right">Proyectos únicos creados para nuestros clientes</p>
+            
+            <div class="custom-grid">
+                <!-- CUSTOM 1 -->
+                <div class="custom-card" data-aos="flip-left" data-aos-delay="100">
+                    <img src="../Assets/Images/Camisetas/Tigre_2025_TG.png" alt="Personalizado 1">
+                    <div class="custom-overlay">
+                        <h4>Diseños personales</h4>
+                        <p>Diseño para el diario</p>
+                    </div>
+                </div>
+
+                <!-- CUSTOM 2 -->
+                <div class="custom-card" data-aos="flip-left" data-aos-delay="200">
+                    <img src="../Assets/Images/Camisetas/Mario_2025_TG.png" alt="Personalizado 2">
+                    <div class="custom-overlay">
+                        <h4>Diseños Animados</h4>
+                        <p>Serie especial de 50 unidades</p>
+                    </div>
+                </div>
+
+                <!-- CUSTOM 3 -->
+                <div class="custom-card" data-aos="flip-left" data-aos-delay="300">
+                    <img src="../Assets/Images/Camisetas/Dandadan_2025_TG.png" alt="Personalizado 3">
+                    <div class="custom-overlay">
+                        <h4>Evento Geek</h4>
+                        <p>Camiseta para evento Geek</p>
+                    </div>
+                </div>
+
+                <!-- CUSTOM 4 -->
+                <div class="custom-card" data-aos="flip-left" data-aos-delay="400">
+                    <img src="../Assets/Images/Camisetas/Mascara_Oni_2025_TG.png" alt="Personalizado 4">
+                    <div class="custom-overlay">
+                        <h4>Edición Artista</h4>
+                        <p>Para presentacion</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-custom-request" data-aos="zoom-in">
+                Solicita tu Diseño Personalizado
+            </button>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="catalog-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TeeGomix</h3>
+                <p>Tu mejor estilo, tu identidad.</p>
+                <p>Diseños únicos y personalizados.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Enlaces</h4>
+                <a href="../index.html">Inicio</a>
+                <a href="#camisetas">Productos</a>
+                <a href="#personalizados">Personaliza</a>
+                <a href="#">Acerca de</a>
+            </div>
+
+            <div class="footer-section">
+                <h4>Soporte</h4>
+                <a href="#">Preguntas Frecuentes</a>
+                <a href="#">Envíos</a>
+                <a href="#">Devoluciones</a>
+                <a href="#">Contacto</a>
+            </div>
+
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/teegomix_official?igsh=MTBkbml1c2toZjI2NA==" target="_blank" class="social-icon">📷 Instagram</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 TeeGomix. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+    <script src="../Controller/catalogo_controller.js"></script>
+</body>
+
+</html>
